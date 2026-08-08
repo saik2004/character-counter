@@ -1,0 +1,67 @@
+<style>
+  .container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .div {
+    background-color: #ccffcc;
+    margin-top: 300px;
+    width: 900px;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .inputdiv {
+    background-color: aliceblue;
+    width: 800px;
+    height: 500px;
+    padding: 20px;
+  }
+
+  .input {
+    background-color: beige;
+    width: 100%;
+    height: 500px;
+    padding: 10px;
+    font-size: 60px;
+  }
+  .input:focus {
+    color: black;
+  }
+</style>
+
+<center><h1>CHARACTER COUNTER</h1></center>
+
+
+<div class="container">
+  <div class="div">
+    
+    <h1 class="characterPlus">Maximum Character:</h1>
+    <div class="inputdiv">
+      <textarea class="input" maxlength="200"></textarea>
+    </div>
+    <h1 class="characterMinus">Number of character Left:</h1>
+  </div>
+</div>
+
+<script>
+  var input = document.querySelector(".input");
+  var characterPlus = document.querySelector(".characterPlus");
+  var characterMinus = document.querySelector(".characterMinus");
+
+  input.addEventListener("input", function () {
+    var characterData = input.value.length;
+    var maximumcharacter = 200;
+    characterPlus.textContent =
+      "Maximum Character: " + characterData + "/" + maximumcharacter;
+    characterMinus.textContent =
+      "Number of character Left: " +
+      (maximumcharacter - characterData) +
+      "/" +
+      maximumcharacter;
+  });
+</script>
